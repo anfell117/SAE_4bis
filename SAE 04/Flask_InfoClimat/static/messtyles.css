@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* --------------- Modifications d'Élements HTML --------------- */
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+* {
+    font-family: "Montserrat", "sans-serif"
+}
+
+h1 {
+    padding: 20px 0;
+    text-align: center;
+    margin: 1.5rem 0 1rem;
+    font-size: 2rem;
+    color: #1f4e3d;
+}
+
+h2 { font-size: 2vw;
+    text-align: center;
+    padding-bottom: 20px
+}
+
+body {
+    background-color: #f5f7fa;
+}
+
+input:required:placeholder-shown{
+    background-color: rgba(200, 200, 200, 0.75);
+}
+
+nav.menu {
+    padding: 0.8rem 1.5rem;
+    background-color: #1f4e3d;
+}
+
+nav.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: space-between;
+    padding: 1vw;
+    margin: 0 5vw;
+    align-items: center;
+    font-size: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    gap: 20px;
+    transition: 0.25s;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2vw;
+    padding: 0;
+    margin: 0;
+}
+
+img {
+    transition: .25s;
+}
+
+td.cle-etrangere {
+    color: red;
+    font-weight: bold;
+}
+
+select.form-select {
+    background-color: #fff3a8;
+}
+
+input:invalid {
+    background-color: #d9d9d9;
+}
+
+nav a {
+    text-decoration: none;
+    transition: 1s;
+}
+
+section {
+    min-height: 100dvh;
+    scroll-snap-align: start;
+    padding-top: 80px;  /* place pour la nav fixe */
+}
+
+
+/* --------------- Classes CSS --------------- */
+
+.discrete {
+    font-size : 14px;
+    opacity: 0.5;
+}
+
+.card {
+    border-radius: 12px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.alert {
+    margin: 1rem auto;
+    max-width: 960px;
+}
+
+.hero {
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: space-around;
+    padding-top: 0;
+}
+
+
+/* --------------- Différentes Animations --------------- */
+
+.btn-anim:hover {
+    scale: 1.1;
+}
+
+nav.menu a:hover {
+    text-decoration: underline;
+}
+
+table.table tbody tr:hover {
+    background-color: #e8f3ee;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+nav ul a:hover {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+img:hover {
+    scale: 1.05;
+    transition: .25s;
+}

@@ -1,0 +1,78 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    <title>Etat participant</title>
+{% endblock %}
+
+{% block body %}
+    <section class="container-fluid hero">
+        <div class="row align-items-start">
+            <div class="col-12">
+                <h1>Informations sur {{ participant.prenom_participant }} {{ participant.nom_participant }}</h1>
+            </div>
+            <div class="col-5">
+                <img src="/static/images/Daby%20Modern.jpeg" alt="Image de la personne" class="rounded-2 img-fluid" style="width:100%">
+            </div>
+            <div class="col-7">
+                <div>
+                    <div class="row align-items-start justify-content-between align-items-center mb-2">
+                        <hr class="col-5">
+                        <img src="/static/images/Info_icon.svg" alt="Icon" class="img-fluid col-2">
+                        <hr class="col-5">
+                    </div>
+
+                    <table class="table table-hover table-bordered table-striped-columns">
+                        <tbody>
+                        <tr>
+                            <th>ID du Participant :</th>
+                            <th>{{ participant.id_participant }}</th>
+                        </tr>
+                        <tr>
+                            <th>Prénom du Participant</th>
+                            <th>{{ participant.nom_participant }}</th>
+                        </tr>
+                        <tr>
+                            <th>Nom du Participant</th>
+                            <th>{{ participant.prenom_participant }}</th>
+                        </tr>
+                        <tr>
+                            <th>Âge du Participant</th>
+                            <th>{{ participant.age_participant }}</th>
+                        </tr>
+                        <tr>
+                            <th>Adresse mail du Participant</th>
+                            <th>{{ participant.adresse_mail_participant }}</th>
+                        </tr>
+                        <tr>
+                            <th>N° de téléphone du Participant</th>
+                            <th>{{ participant.telephone }}</th>
+                        </tr>
+                        <tr>
+                            <th>Adresse du Participant</th>
+                            <th>{{ adresses.nom_rue }}</th>
+                        </tr>
+                        <tr>
+                            <th>N° de rue du Participant</th>
+                            <th>{{ adresses.numero_rue }}</th>
+                        </tr>
+                        <tr>
+                            <th>Ville du Participant</th>
+                            <th>{{ adresses.nom_ville }}</th>
+                        </tr>
+                        <tr>
+                            <th>Code Postal de la ville du Participant</th>
+                            <th>{{ adresses.code_postal }}</th>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Les informations générales sur le participant</h2>
+        </div>
+    </section>
+{% endblock %}

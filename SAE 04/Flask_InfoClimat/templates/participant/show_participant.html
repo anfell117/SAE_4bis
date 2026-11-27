@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    <title>Participants</title>
+{% endblock %}
+
+{% block body %}
+
+    <h1>Participants</h1>
+
+    <div class="container">
+        <a href="/participant/add" class="btn btn-success rounded-3 m-3">Ajouter</a>
+        <table class="table table-hover tableau2 table-striped">
+            <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Prenom</th>
+                <th scope="col">Nom</th>
+                <th scope="col">Adresse Mail</th>
+                <th scope="col">N° Téléphone</th>
+                <th scope="col">Bouton</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for participant in participants %}
+            <tr>
+                <th>{{ participant.id_participant }}</th>
+                <td>{{ participant.prenom_participant }}</td>
+                <td>{{ participant.nom_participant }}</td>
+                <td>{{ participant.adresse_mail_participant }}</td>
+                <td>{{ participant.telephone }}</td>
+                <td>
+                    <a href="/participant/etat?id={{ participant.id_participant }}" class="btn btn-success rounded-3">Voir Plus</a>
+                    <a href="/participant/delete?id={{ participant.id_participant }}" class="btn btn-danger rounded-3">Supprimer</a>
+                    <a href="/participant/edit?id={{ participant.id_participant }}" class="btn btn-warning rounded-3">Modifier</a>
+                </td>
+            </tr>
+            </tbody>
+            {% endfor %}
+        </table>
+    </div>
+
+{% endblock %}

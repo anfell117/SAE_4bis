@@ -54,7 +54,7 @@ CREATE TABLE animateur(
                           nom_animateur VARCHAR(50),
                           prenom_animateur VARCHAR(50),
                           telephone_animateur VARCHAR(50),
-                          disponibilité BOOLEAN,
+                          disponibilite BOOLEAN,
                           adresse_id INT NOT NULL,
                           PRIMARY KEY(id_animateur),
                           FOREIGN KEY(adresse_id) REFERENCES adresse(id_adresse)
@@ -76,6 +76,7 @@ CREATE TABLE participant(
                             id_participant INT AUTO_INCREMENT,
                             prenom_participant VARCHAR(50),
                             nom_participant VARCHAR(50),
+                            age_participant INT,
                             adresse_mail_participant VARCHAR(50),
                             telephone VARCHAR(50),
                             present BOOLEAN,
@@ -176,9 +177,9 @@ INSERT INTO animation VALUES
 
 
 INSERT INTO participant VALUES
-    (NULL, 'Quentin', 'LaSalle', 'alice.robert@example.com', '0611111111', TRUE, 1),
-    (NULL, 'Néperian', 'Logarithme', 'lucas.petit@example.com', '0622222222', TRUE, 2),
-    (NULL, 'Pi', 'Racine', 'emma.laurent@example.com', '0633333333', TRUE, 3);
+    (NULL, 'Quentin', 'LaSalle', 18, 'alice.robert@example.com', '0611111111', TRUE, 1),
+    (NULL, 'Néperian', 'Logarithme', 45, 'lucas.petit@example.com', '0622222222', TRUE, 2),
+    (NULL, 'Pi', 'Racine', 20, 'emma.laurent@example.com', '0633333333', TRUE, 3);
 
 INSERT INTO animer VALUES
                        (1, 1),
@@ -232,3 +233,16 @@ JOIN travailler ON animateur.id_animateur = travailler.animateur_id
 JOIN profession ON travailler.profession_id = profession.id_profession
 ORDER BY animateur.nom_animateur ASC;
 
+
+SELECT participant.nom_participant, participant.adresse_id, animateur.nom_animateur, animateur.adresse_id, adresse.nom_rue
+FROM participant
+JOIN adresse ON participant.adresse_id = adresse.id_adresse
+JOIN animateur on adresse.id_adresse = animateur.adresse_id;
+
+
+SELECT participant.nom_participant, participant.adresse_id, adresse.nom_rue
+FROM participant
+JOIN adresse ON participant.adresse_id = adresse.id_adresse;
+
+SELECT *
+FROM adresse;

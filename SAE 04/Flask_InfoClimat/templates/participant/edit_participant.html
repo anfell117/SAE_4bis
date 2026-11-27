@@ -1,0 +1,88 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    <title>Modification Participant</title>
+{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <h1>Modification des données d'un participant</h1>
+
+
+        <h2>Vous avez sélectionnez : {{ participant.prenom_participant }} {{ participant.nom_participant }} d'identifiant {{ participant.id_participant }}</h2>
+
+        <form action="/participant/edit" method="post">
+            <fieldset>
+                <input type="hidden" name="id" value="{{ participant.id_participant }}">
+                <div class="card">
+                    <div class="row card-body">
+                        <div class="col">
+                            <div class="mb-3">
+                                <label for="prenom_participant" class="form-label">Prénom du participant<b>*</b></label>
+                                <input type="text" class="form-control" id="prenom_participant" name="prenom_participant"
+                                       placeholder="Entrez un prénom..." value="{{ participant.prenom_participant }}" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="age_participant" class="form-label">Âge du participant</label>
+                                <input type="number" class="form-control" id="age_participant" name="age_participant"
+                                       placeholder="Entrez un âge..." value="{{ participant.age_participant }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="telephone" class="form-label">Le n° de téléphone du participant</label>
+                                <input type="tel" class="form-control" id="telephone" name="telephone"
+                                       placeholder="Entrez un numéro de téléphone..." value="{{ participant.telephone }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="adresse_mail_participant" class="form-label">L'adresse mail du participant</label>
+                                <input type="email" class="form-control" id="adresse_mail_participant" name="code_postal"
+                                       placeholder="Entrez une adresse mail..." value="{{ participant.adresse_mail_participant }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="code_postal" class="form-label">Nom de la ville du participant</label>
+                                <input type="text" class="form-control" id="code_postal" name="code_postal"
+                                       placeholder="Entrez un code postal..." value="{{ adresses.code_postal }}">
+                            </div>
+
+                        </div>
+
+                        <div class="col">
+                            <div class="mb-3">
+                                <label for="nom_participant" class="form-label">Nom du participant</label>
+                                <input type="text" class="form-control" id="nom_participant" name="nom_participant"
+                                       placeholder="Entrez un nom..." value="{{ participant.nom_participant }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="nom_rue" class="form-label">Le nom de la rue du participant</label>
+                                <input type="text" class="form-control" id="nom_rue" name="nom_rue"
+                                       placeholder="Entrez le nom de la rue du participant..." value="{{ adresses.nom_rue }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="numero_rue" class="form-label">Le n° de la rue du participant</label>
+                                <input type="text" class="form-control" id="numero_rue" name="numero_rue"
+                                       placeholder="Entrez un prénom..." value="{{ adresses.numero_rue }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="nom_ville" class="form-label">Type de cours</label>
+                                <select class="form-select" name="nom_ville" id="nom_ville">
+                                    <option value="Mulhouse" {% if adresses.nom_ville == 'Mulhouse' %}selected{% endif %}>Mulhouse</option>
+                                    <option value="Besançon" {% if adresses.nom_ville == 'Besançon' %}selected{% endif %}>Besançon</option>
+                                    <option value="Strasbourg" {% if adresses.nom_ville == 'Strasbourg' %}selected{% endif %}>Strasbourg</option>
+                                    <option value="None" {% if adresses.nom_ville is none %}selected{% endif %}>Aucun</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-outline-success m-3" type="submit">Enregistrer</button>
+            </fieldset>
+        </form>
+    </div>
+{% endblock %}
