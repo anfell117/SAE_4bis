@@ -39,13 +39,6 @@
                             <input type="email" class="form-control" id="adresse_mail_participant" name="adresse_mail_participant"
                                    placeholder="Entrez une adresse mail...">
                         </div>
-
-                        <div class="mb-3">
-                            <label for="code_postal" class="form-label">Nom de la ville du participant</label>
-                            <input type="text" class="form-control" id="code_postal" name="code_postal"
-                                   placeholder="Entrez un code postal...">
-                        </div>
-
                     </div>
 
                     <div class="col">
@@ -68,12 +61,11 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="nom_ville" class="form-label">Ville</label>
-                            <select class="form-select" name="nom_ville" id="nom_ville">
-                                <option value="Mulhouse">Mulhouse</option>
-                                <option value="Besançon">Besançon</option>
-                                <option value="Strasbourg">Strasbourg</option>
-                                <option value="None">Aucun</option>
+                            <label for="id_ville" class="form-label">Ville</label>
+                            <select class="form-select" name="id_ville" id="id_ville">
+                                {% for ville in villes %}
+                                    <option value="{{ ville.id_ville }}">{{ ville.nom_ville }}</option>
+                                {% endfor %}
                             </select>
                         </div>
 
