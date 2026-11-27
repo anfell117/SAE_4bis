@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+<title>Gestion des animateurs</title>
+{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+  <h2 class="mb-4">Formulaire animateurs</h2>
+
+  <form action="/animateur/add" method="post">
+
+    <div class="mb-3">
+      <label for="nom_animateur" class="form-label">Nom animateur</label>
+      <input type="text" class="form-control"
+             id="nom_animateur" name="nom_animateur" value="" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="prenom_animateur" class="form-label">Prénom animateur</label>
+      <input type="text" class="form-control"
+             id="prenom_animateur" name="prenom_animateur" value="" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="telephone_animateur" class="form-label">Téléphone animateur</label>
+      <input type="text" class="form-control"
+             id="telephone_animateur" name="telephone_animateur" value="" required>
+    </div>
+
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input"
+             id="disponibilite" name="disponibilite" value="1">
+      <label for="disponibilite" class="form-check-label">Disponible</label>
+    </div>
+
+    <div class="mb-3">
+      <label for="adresse_id" class="form-label">Adresse d'animateur</label>
+      <select class="form-select champ-cle-etrangere" name="adresse_id"
+              id="adresse_id" required>
+        <option value="">Sélectionner une adresse</option>
+        {% for adresse in adresses %}
+          <option value="{{ adresse.id_adresse }}">
+            {{ adresse.numero_rue }} {{ adresse.nom_rue }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+
+  </form>
+</div>
+{% endblock %}

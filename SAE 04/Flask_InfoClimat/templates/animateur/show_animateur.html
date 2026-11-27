@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+<title>Liste des animateurs</title>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <h1>Liste des animateurs</h1>
+
+    <a href="/animateur/show" class="btn btn-success mb-3">
+        Animateur
+    </a>
+
+    {% if animateurs | length >= 1 %}
+    <table class="table table-striped table-bordered">
+        <thead class="table">
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Telephone</th>
+                <th>Disponibiliité</th>
+                <th>adresse</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for animateur in animateurs %}
+            <tr>
+                <td>{{ animateur.id }}</td>
+                <td>{{ animateur.nom_animateur }}</td>
+                <td>{{ animateur.prenom_animateur }}</td>
+                <td>{{ animateur.telephone_animateur }}</td>
+                <td>{{ animateur.disponibilite }}</td>
+                <td>{{ animateur.adresse_id }}</td>
+                <td>
+                    <a href="/animateur/edit?id={{ animateur.id }}"
+                       class="btn btn-success btn-sm">
+                        Éditer
+                    </a>
+
+                    <a href="/animateur/delete?id={{ animateur.id }}"
+                       class="btn btn-danger btn-sm">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+    <h2>La liste des animateurs est vide</h2>
+    {% endif %}
+
+</div>
+{% endblock %}
