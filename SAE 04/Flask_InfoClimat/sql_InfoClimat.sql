@@ -165,7 +165,6 @@ INSERT INTO profession VALUES
                            (NULL, 'Medecin');
 
 INSERT INTO ville VALUES
-                        (NULL, 'Aucun', '0'),
                         (NULL, 'Besançon', '25000'),
                         (NULL, 'Dijon', '21000'),
                         (NULL, 'Dole', '39100'),
@@ -269,3 +268,10 @@ FROM ville;
 
 SELECT *
 FROM se_situer;
+
+SELECT ville.id_ville
+FROM ville
+JOIN se_situer on ville.id_ville = se_situer.ville_id
+JOIN adresse on se_situer.adresse_id = adresse.id_adresse
+JOIN participant on adresse.id_adresse = participant.adresse_id
+WHERE participant.adresse_id = se_situer.adresse_id;

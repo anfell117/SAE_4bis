@@ -29,11 +29,11 @@
                         </tr>
                         <tr>
                             <th>Prénom du Participant</th>
-                            <th>{{ participant.nom_participant }}</th>
+                            <th>{{ participant.prenom_participant }}</th>
                         </tr>
                         <tr>
                             <th>Nom du Participant</th>
-                            <th>{{ participant.prenom_participant }}</th>
+                            <th>{{ participant.nom_participant }}</th>
                         </tr>
                         <tr>
                             <th>Âge du Participant</th>
@@ -73,6 +73,10 @@
     <section>
         <div class="container">
             <h2>Les informations générales sur le participant</h2>
+            <p>Nombre d'animations auxquelles {{ participant.prenom_participant }} a participé : <b>{{ stats.nb_animations }}</b></p>
+            {% if stats.nb_animations > 0 %}
+                <p>Première animation suivie : <b>{{ stats.premiere_animation }}</b></p>
+            {% endif %}
         </div>
     </section>
 {% endblock %}

@@ -234,6 +234,7 @@ def delete_animation():
 # ============== PARTICIPANT ==============
 @app.route('/participant/show', methods=['GET'])
 def show_participant():
+    print('''affichage du formulaire voir la page sur les participants''')
     mycursor = get_db().cursor()
     sql = ''' SELECT participant.id_participant, participant.prenom_participant, participant.nom_participant,
     participant.adresse_mail_participant, participant.telephone, participant.present,
@@ -247,27 +248,41 @@ def show_participant():
 
 @app.route('/participant/etat', methods=['GET'])
 def etat_participant():
+    print('''affichage du formulaire pour voir l'état un participant''')
     mycursor = get_db().cursor()
     id = request.args.get('id')
-    id_tuple = (id,)
+
     sql = '''
     SELECT *
     FROM participant
-    WHERE id_participant = %s
-    ORDER BY nom_participant;
+    WHERE id_participant = %s;
     '''
-    mycursor.execute(sql, id_tuple)
-    participants = mycursor.fetchone()
+    mycursor.execute(sql, (id,))
+    participant = mycursor.fetchone()
 
+    # adresse + ville du participant (jointure via se_situer)
     sql = '''
-    SELECT adresse.*, ville.*
-    FROM adresse
-    JOIN ville ON adresse.id_adresse = ville.id_ville
-    WHERE id_adresse = %s;
+    SELECT adresse.nom_rue, adresse.numero_rue, ville.nom_ville, ville.code_postal
+    FROM participant
+    JOIN adresse ON participant.adresse_id = adresse.id_adresse
+    JOIN se_situer ON adresse.id_adresse = se_situer.adresse_id
+    JOIN ville ON se_situer.ville_id = ville.id_ville
+    WHERE participant.id_participant = %s;
     '''
-    mycursor.execute(sql, id_tuple)
+    mycursor.execute(sql, (id,))
     adresses = mycursor.fetchone()
-    return render_template('participant/etat_participant.html', participant=participants, adresses=adresses)
+
+    # agrégation : nombre d'animations suivies + date de la première
+    sql = '''
+    SELECT COUNT(animation.id_animation) AS nb_animations, MIN(animation.date_animation) AS premiere_animation
+    FROM participer
+    JOIN animation ON participer.animation_id = animation.id_animation
+    WHERE participer.participant_id = %s;
+    '''
+    mycursor.execute(sql, (id,))
+    stats = mycursor.fetchone()
+    return render_template('participant/etat_participant.html', participant=participant, adresses=adresses, stats=stats)
+
 
 @app.route('/participant/add', methods=['GET'])
 def add_participant():
@@ -329,27 +344,35 @@ def edit_participant():
     print('''affichage du formulaire pour modifier un participant''')
     mycursor = get_db().cursor()
     id = request.args.get('id')
-    tuple_param = (id,)
 
-    sql = ''' 
+    sql = '''
     SELECT *
     FROM participant
     WHERE id_participant=%s;
     '''
-
-    mycursor.execute(sql, tuple_param)
+    mycursor.execute(sql, (id,))
     participant = mycursor.fetchone()
 
+    # rue, numéro et id de la ville de CE participant (une seule ligne)
     sql = '''
-    SELECT adresse.*, ville.*
+    SELECT adresse.nom_rue, adresse.numero_rue, se_situer.ville_id
     FROM adresse
-    JOIN ville ON adresse.id_adresse = ville.id_ville
-    WHERE id_adresse = %s;
+    JOIN se_situer ON adresse.id_adresse = se_situer.adresse_id
+    WHERE adresse.id_adresse = %s;
     '''
-
-    mycursor.execute(sql, tuple_param)
+    mycursor.execute(sql, (participant['adresse_id'],))
     adresses = mycursor.fetchone()
-    return render_template('participant/edit_participant.html', participant=participant, adresses=adresses)
+
+    # toutes les villes pour la liste déroulante
+    sql = '''
+    SELECT id_ville, nom_ville
+    FROM ville
+    ORDER BY nom_ville;
+    '''
+    mycursor.execute(sql)
+    villes = mycursor.fetchall()
+    return render_template('participant/edit_participant.html', participant=participant, adresses=adresses, villes=villes)
+
 
 @app.route('/participant/edit', methods=['POST'])
 def valid_edit_participant():
@@ -357,21 +380,42 @@ def valid_edit_participant():
     id = request.form.get('id')
     prenom_participant = request.form.get('prenom_participant')
     nom_participant = request.form.get('nom_participant')
+    age_participant = request.form.get('age_participant')
     adresse_mail_participant = request.form.get('adresse_mail_participant')
     telephone = request.form.get('telephone')
-    present = request.form.get('present', 0)
-    adresse_id = request.form.get('adresse_id')
+    present = request.form.get('present', 0)  # case à cocher : '1' si cochée, 0 sinon
+    nom_rue = request.form.get('nom_rue')
+    numero_rue = request.form.get('numero_rue')
+    id_ville = request.form.get('id_ville')
     mycursor = get_db().cursor()
 
-    tuple_param = (prenom_participant, nom_participant, adresse_mail_participant, telephone, present, adresse_id, id)
+    sql = ''' SELECT adresse_id FROM participant WHERE id_participant=%s; '''
+    mycursor.execute(sql, (id,))
+    adresse_id = mycursor.fetchone()['adresse_id']
 
+    tuple_param = (prenom_participant, nom_participant, age_participant, adresse_mail_participant, telephone, present, id)
     sql = '''
     UPDATE participant
-    SET prenom_participant = %s, nom_participant = %s, adresse_mail_participant = %s, telephone = %s, present = %s, adresse_id = %s
+    SET prenom_participant = %s, nom_participant = %s, age_participant = %s, adresse_mail_participant = %s, telephone = %s, present = %s
     WHERE id_participant=%s;
     '''
-
     mycursor.execute(sql, tuple_param)
+
+    # l'adresse est propre à ce participant : on peut la modifier sans toucher les autres
+    sql = '''
+    UPDATE adresse
+    SET nom_rue = %s, numero_rue = %s
+    WHERE id_adresse=%s;
+    '''
+    mycursor.execute(sql, (nom_rue, numero_rue, adresse_id))
+
+    sql = '''
+    UPDATE se_situer
+    SET ville_id = %s
+    WHERE adresse_id=%s;
+    '''
+    mycursor.execute(sql, (id_ville, adresse_id))
+
     get_db().commit()
     return redirect('/participant/show')
 
@@ -380,10 +424,9 @@ def delete_participant():
     print('''suppression d'un participant''')
     id = request.args.get('id', 0)
     mycursor = get_db().cursor()
-    sql = ''' SELECT adresse_id FROM participant WHERE id_participant=%s;
-    '''
+    sql = ''' SELECT adresse_id FROM participant WHERE id_participant=%s; ''' # Retrouve l'adresse dans lequel le participant choisi se trouve
     mycursor.execute(sql, (id,))
-    adresse_id = mycursor.fetchone()['adresse_id']
+    adresse_id = mycursor.fetchone()['adresse_id'] # Peut être réutilisé pour supprimer toute ligne liée à l'adresse du participant
     sql = ''' DELETE FROM participer WHERE participant_id=%s; '''
     mycursor.execute(sql, (id,))
     sql = ''' DELETE FROM participant WHERE id_participant=%s; '''
