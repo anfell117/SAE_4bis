@@ -55,6 +55,7 @@ CREATE TABLE animateur(
                           prenom_animateur VARCHAR(50),
                           telephone_animateur VARCHAR(50),
                           disponibilite BOOLEAN,
+                          salaire INT,
                           adresse_id INT NOT NULL,
                           PRIMARY KEY(id_animateur),
                           FOREIGN KEY(adresse_id) REFERENCES adresse(id_adresse)
@@ -164,9 +165,9 @@ INSERT INTO ville VALUES
                                                (NULL, 'Dole', '39100');
 
 INSERT INTO animateur VALUES
-    (NULL, 'Cailloux', 'Lana', '0612345678', TRUE, 1),
-    (NULL, 'Mangeur', 'Tom', '0623456789', TRUE, 2),
-    (NULL, 'LaChaise', 'Noa', '0634567890', FALSE, 3);
+    (NULL, 'Cailloux', 'Lana', '0612345678', TRUE, 1400, 1),
+    (NULL, 'Mangeur', 'Tom', '0623456789', TRUE, 3800,2),
+    (NULL, 'LaChaise', 'Noa', '0634567890', FALSE, 2300,3);
 
 
 INSERT INTO animation VALUES

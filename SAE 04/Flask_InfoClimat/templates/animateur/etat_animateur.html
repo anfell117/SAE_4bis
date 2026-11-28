@@ -1,10 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'layout.html' %}
 
-</body>
-</html>
+{% block title %}
+<title>État des animateurs</title>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <h1>État des animateurs</h1>
+
+    <a href="/animateur/show" class="btn btn-secondary mb-3">Retour à la liste</a>
+
+    <table class="table table-bordered w-50">
+        <tbody>
+            <tr>
+                <th>Nombre d'animateurs</th>
+                <td>{{ stats.nb_animateurs }}</td>
+            </tr>
+            <tr>
+                <th>Somme des salaires</th>
+                <td>{{ stats.somme_salaire or 0 }}</td>
+            </tr>
+            <tr>
+                <th>Moyenne des salaires</th>
+                <td>{{ (stats.moyenne_salaire or 0) | float | round(2) }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="mt-4">Animateurs disponibles</h2>
+
+    {% if disponibles | length >= 1 %}
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Téléphone</th>
+                <th>Salaire</th>
+                <th>Adresse</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for animateur in disponibles %}
+            <tr>
+                <td>{{ animateur.id_animateur }}</td>
+                <td>{{ animateur.nom_animateur }}</td>
+                <td>{{ animateur.prenom_animateur }}</td>
+                <td>{{ animateur.telephone_animateur }}</td>
+                <td>{{ animateur.salaire }}</td>
+                <td>{{ animateur.numero_rue }} {{ animateur.nom_rue }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Aucun animateur n'est disponible.</p>
+    {% endif %}
+
+</div>
+{% endblock %}
