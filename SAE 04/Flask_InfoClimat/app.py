@@ -236,15 +236,18 @@ def delete_animation():
 def show_participant():
     print('''affichage du formulaire voir la page sur les participants''')
     mycursor = get_db().cursor()
-    sql = ''' SELECT participant.id_participant, participant.prenom_participant, participant.nom_participant,
+    sql = ''' 
+    SELECT participant.id_participant, participant.prenom_participant, participant.nom_participant,
     participant.adresse_mail_participant, participant.telephone, participant.present,
     adresse.nom_rue, adresse.numero_rue
     FROM participant
     JOIN adresse ON participant.adresse_id= adresse.id_adresse
-    ORDER BY participant.id_participant;'''
+    ORDER BY participant.id_participant;
+    '''
     mycursor.execute(sql)
     participants = mycursor.fetchall()
     return render_template('participant/show_participant.html', participants=participants)
+
 
 @app.route('/participant/etat', methods=['GET'])
 def etat_participant():
@@ -272,16 +275,48 @@ def etat_participant():
     mycursor.execute(sql, (id,))
     adresses = mycursor.fetchone()
 
-    # agrégation : nombre d'animations suivies + date de la première
+    # agrégations : nombre d'animations, d'ateliers différents, première et dernière date
     sql = '''
-    SELECT COUNT(animation.id_animation) AS nb_animations, MIN(animation.date_animation) AS premiere_animation
+    SELECT COUNT(animation.id_animation) AS nb_animations,
+           COUNT(DISTINCT animation.atelier_id) AS nb_ateliers,
+           MIN(animation.date_animation) AS premiere_animation,
+           MAX(animation.date_animation) AS derniere_animation
     FROM participer
     JOIN animation ON participer.animation_id = animation.id_animation
     WHERE participer.participant_id = %s;
     '''
     mycursor.execute(sql, (id,))
     stats = mycursor.fetchone()
-    return render_template('participant/etat_participant.html', participant=participant, adresses=adresses, stats=stats)
+
+    # liste des animations suivies, avec leur atelier et les notes données
+    sql = '''
+    SELECT animation.nom_animation, animation.date_animation, atelier.nom_atelier,
+           participer.note_animateur, participer.note_atelier
+    FROM participer
+    JOIN animation ON participer.animation_id = animation.id_animation
+    JOIN atelier ON animation.atelier_id = atelier.id_atelier
+    WHERE participer.participant_id = %s
+    ORDER BY animation.date_animation DESC;
+    '''
+    mycursor.execute(sql, (id,))
+    animations = mycursor.fetchall()
+    return render_template('participant/etat_participant.html', participant=participant, adresses=adresses, stats=stats, animations=animations)
+
+
+@app.route('/participant/etat_global', methods=['GET'])
+def etat_global_participant():
+    print('''affichage de l'état global : nombre d'animations par participant''')
+    mycursor = get_db().cursor()
+    sql = '''
+    SELECT participant.id_participant, participant.nom_participant, participant.prenom_participant, COUNT(participer.animation_id) AS nb_animations
+    FROM participant
+    LEFT JOIN participer ON participant.id_participant = participer.participant_id
+    GROUP BY participant.id_participant, participant.nom_participant, participant.prenom_participant
+    ORDER BY nb_animations DESC, participant.nom_participant;
+    '''
+    mycursor.execute(sql)
+    participants = mycursor.fetchall()
+    return render_template('participant/etat_global_participant.html', participants=participants)
 
 
 @app.route('/participant/add', methods=['GET'])
@@ -383,7 +418,6 @@ def valid_edit_participant():
     age_participant = request.form.get('age_participant')
     adresse_mail_participant = request.form.get('adresse_mail_participant')
     telephone = request.form.get('telephone')
-    present = request.form.get('present', 0)  # case à cocher : '1' si cochée, 0 sinon
     nom_rue = request.form.get('nom_rue')
     numero_rue = request.form.get('numero_rue')
     id_ville = request.form.get('id_ville')
@@ -393,10 +427,10 @@ def valid_edit_participant():
     mycursor.execute(sql, (id,))
     adresse_id = mycursor.fetchone()['adresse_id']
 
-    tuple_param = (prenom_participant, nom_participant, age_participant, adresse_mail_participant, telephone, present, id)
+    tuple_param = (prenom_participant, nom_participant, age_participant, adresse_mail_participant, telephone, id)
     sql = '''
     UPDATE participant
-    SET prenom_participant = %s, nom_participant = %s, age_participant = %s, adresse_mail_participant = %s, telephone = %s, present = %s
+    SET prenom_participant = %s, nom_participant = %s, age_participant = %s, adresse_mail_participant = %s, telephone = %s
     WHERE id_participant=%s;
     '''
     mycursor.execute(sql, tuple_param)
@@ -418,6 +452,7 @@ def valid_edit_participant():
 
     get_db().commit()
     return redirect('/participant/show')
+
 
 @app.route('/participant/delete')
 def delete_participant():

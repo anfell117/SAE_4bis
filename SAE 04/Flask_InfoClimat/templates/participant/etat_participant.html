@@ -11,7 +11,7 @@
                 <h1>Informations sur {{ participant.prenom_participant }} {{ participant.nom_participant }}</h1>
             </div>
             <div class="col-5">
-                <img src="/static/images/Daby%20Modern.jpeg" alt="Image de la personne" class="rounded-2 img-fluid" style="width:100%">
+                <img src="/static/images/landscape-placeholder.svg" alt="Image de la personne" class="rounded-2 img-fluid" style="width:100%">
             </div>
             <div class="col-7">
                 <div>
@@ -73,10 +73,62 @@
     <section>
         <div class="container">
             <h2>Les informations générales sur le participant</h2>
-            <p>Nombre d'animations auxquelles {{ participant.prenom_participant }} a participé : <b>{{ stats.nb_animations }}</b></p>
-            {% if stats.nb_animations > 0 %}
-                <p>Première animation suivie : <b>{{ stats.premiere_animation }}</b></p>
-            {% endif %}
+
+            <div class="row text-center mb-5">
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.nb_animations }}</p>
+                        <p class="mb-0">Animations suivies</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-1 fw-bold mb-0">{{ stats.nb_ateliers }}</p>
+                        <p class="mb-0">Ateliers différents</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-4 fw-bold mb-0">{{ stats.premiere_animation or '—' }}</p>
+                        <p class="mb-0">Première animation</p>
+                    </div></div>
+                </div>
+                <div class="col">
+                    <div class="card"><div class="card-body">
+                        <p class="fs-4 fw-bold mb-0">{{ stats.derniere_animation or '—' }}</p>
+                        <p class="mb-0">Dernière animation</p>
+                    </div></div>
+                </div>
+            </div>
+
+            <h2>Animations suivies par {{ participant.prenom_participant }}</h2>
+            <table class="table table-hover table-bordered">
+                <thead>
+                <tr>
+                    <th>Animation</th>
+                    <th>Atelier</th>
+                    <th>Date</th>
+                    <th>Note de l'animateur</th>
+                    <th>Note de l'atelier</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for animation in animations %}
+                    <tr>
+                        <td>{{ animation.nom_animation }}</td>
+                        <td>{{ animation.nom_atelier }}</td>
+                        <td>{{ animation.date_animation }}</td>
+                        <td>{{ animation.note_animateur }}</td>
+                        <td>{{ animation.note_atelier }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">Aucune animation suivie pour le moment.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <a href="/participant/etat_global" class="btn btn-info">Fiche D'état Global</a>
         </div>
     </section>
 {% endblock %}

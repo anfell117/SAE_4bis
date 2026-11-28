@@ -1,11 +1,24 @@
-<link rel="stylesheet" href="/bootstrap/css">
-<link rel="stylesheet" href="/messtyles.css">
-
 <nav>
     <a href="/" class="logo">InfoClimat</a>
     <ul>
-        <li><a href="/animateur/show">Animateurs</a></li>
-        <li><a href="/animation/show">Animations</a></li>
-        <li><a href="/participant/show">Participants</a></li>
+        <li class="menu-deroulant">
+            <a href="/animateur/show">Animateurs</a>
+            <ul class="sous-menu">
+                <li><a href="/animateur/show">Afficher les animateurs (CRUD)</a></li>
+            </ul>
+        </li>
+        <li class="menu-deroulant">
+            <a href="/animation/show">Animations</a>
+            <ul class="sous-menu">
+                <li><a href="/animation/show">Afficher les animations (CRUD)</a></li>
+            </ul>
+        </li>
+        <li class="menu-deroulant">
+            <a href="/participant/show">Participants</a>
+            <ul class="sous-menu">
+                <li><a href="/participant/show">Afficher les participants (CRUD)</a></li>
+                <li><a href="/participant/etat_global">État : animations par participant</a></li>
+            </ul>
+        </li>
     </ul>
 </nav>
