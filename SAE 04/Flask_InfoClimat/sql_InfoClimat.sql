@@ -175,9 +175,9 @@ INSERT INTO ville VALUES
                         (NULL, 'Vesoul', '70000');
 
 INSERT INTO animateur VALUES
-                        (NULL, 'Cailloux', 'Lana', '0612345678', TRUE, 1),
-                        (NULL, 'Mangeur', 'Tom', '0623456789', TRUE, 2),
-                        (NULL, 'LaChaise', 'Noa', '0634567890', FALSE, 3);
+                        (NULL, 'Cailloux', 'Lana', '0612345678', TRUE, 1500, 1),
+                        (NULL, 'Mangeur', 'Tom', '0623456789', TRUE, 2000,2),
+                        (NULL, 'LaChaise', 'Noa', '0634567890', FALSE, 1750, 3);
 
 
 INSERT INTO animation VALUES

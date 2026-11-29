@@ -101,6 +101,37 @@ def valid_add_animateur():
 
 
 @app.route('/animateur/edit', methods=['GET'])
+def edit_animateur():
+    id = request.args.get('id')
+    mycursor = get_db().cursor()
+    sql = '''SELECT id_animateur, nom_animateur, prenom_animateur, telephone_animateur, disponibilite, adresse_id
+    FROM animateur
+    WHERE id_animateur=%s;'''
+    mycursor.execute(sql, (id,))
+    animateur = mycursor.fetchone()
+    sql = '''SELECT id_adresse, nom_rue, numero_rue FROM adresse ORDER BY nom_rue;'''
+    mycursor.execute(sql)
+    adresses = mycursor.fetchall()
+    return render_template('animateur/edit_animateur.html', animateur=animateur, adresses=adresses)
+
+
+@app.route('/animateur/edit', methods=['POST'])
+def valid_edit_animateur():
+    id = request.form.get('id')
+    nom_animateur = request.form.get('nom_animateur')
+    prenom_animateur = request.form.get('prenom_animateur')
+    telephone_animateur = request.form.get('telephone_animateur')
+    disponibilite = 1 if request.form.get('disponibilite') else 0
+    adresse_id = request.form.get('adresse_id')
+    mycursor = get_db().cursor()
+    tuple_param = (nom_animateur, prenom_animateur, telephone_animateur, disponibilite, adresse_id, id)
+    sql = '''UPDATE animateur
+    SET nom_animateur = %s, prenom_animateur = %s, telephone_animateur = %s, disponibilite = %s, adresse_id = %s
+    WHERE id_animateur=%s;'''
+    mycursor.execute(sql, tuple_param)
+    get_db().commit()
+    return redirect('/animateur/show')
+
 @app.route('/animateur/etat', methods=['GET'])
 def etat_animateur():
     mycursor = get_db().cursor()
@@ -127,26 +158,6 @@ def etat_animateur():
     disponibles = mycursor.fetchall()
 
     return render_template('animateur/etat_animateur.html', stats=stats, disponibles=disponibles)
-
-
-@app.route('/animateur/edit', methods=['POST'])
-def valid_edit_animateur():
-    id = request.form.get('id')
-    nom_animateur = request.form.get('nom_animateur')
-    prenom_animateur = request.form.get('prenom_animateur')
-    telephone_animateur = request.form.get('telephone_animateur')
-    disponibilite = 1 if request.form.get('disponibilite') else 0
-    salaire = request.form.get('salaire')
-    adresse_id = request.form.get('adresse_id')
-    mycursor = get_db().cursor()
-    tuple_param = (nom_animateur, prenom_animateur, telephone_animateur, disponibilite, salaire, adresse_id, id)
-    sql = '''UPDATE animateur
-    SET nom_animateur = %s, prenom_animateur = %s, telephone_animateur = %s, disponibilite = %s, salaire = %s, adresse_id = %s
-    WHERE id_animateur=%s;'''
-    mycursor.execute(sql, tuple_param)
-    get_db().commit()
-    return redirect('/animateur/show')
-
 
 @app.route('/animateur/delete')
 def delete_animateur():
