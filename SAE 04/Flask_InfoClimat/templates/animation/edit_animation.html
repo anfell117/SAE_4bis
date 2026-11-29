@@ -1,10 +1,67 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'layout.html' %}
 
-</body>
-</html>
+{% block title %}
+<title>Modifier une animation</title>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Modifier une animation</h1>
+
+    <form action="/animation/edit" method="post">
+        <input type="hidden" name="id" value="{{ animation.id_animation }}">
+        <div class="mb-3">
+            <label for="nom_animation" class="form-label">Nom de l’animation</label>
+            <input type="text" class="form-control" id="nom_animation"
+                   name="nom_animation" value="{{ animation.nom_animation }}" maxlength="50" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="nb_places_disponibles" class="form-label">Nombre de places disponibles</label>
+            <input type="number" class="form-control" id="nb_places_disponibles"
+                   name="nb_places_disponibles" value="{{ animation.nb_places_disponibles }}" min="0" step="1" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="date_animation" class="form-label">Date de l’animation</label>
+            <input type="date" class="form-control" id="date_animation"
+                   name="date_animation" value="{{ animation.date_animation }}"  required>
+        </div>
+
+        <div class="mb-3">
+            <label for="prix_animation" class="form-label">Prix (€)</label>
+            <input type="number" class="form-control" id="prix_animation"
+                   name="prix_animation" value="{{ animation.prix_animation }}" min="0" max="99999999.99" step="0.01" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="atelier_id" class="form-label">Atelier</label>
+            <select class="form-select champ-cle-etrangere" name="atelier_id"
+                    id="atelier_id" required>
+                <option value="">Sélectionner : Atelier</option>
+                {% for atelier in ateliers %}
+                <option value="{{ atelier.id_atelier }}" {% if atelier.id_atelier == animation.atelier_id %}selected{% endif %}>
+                    {{ atelier.nom_atelier }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="adresse_id" class="form-label">Adresse</label>
+            <select class="form-select champ-cle-etrangere" name="adresse_id"
+                    id="adresse_id" required>
+                <option value="">Sélectionner : Adresse</option>
+                {% for adresse in adresses %}
+                <option value="{{ adresse.id_adresse }}" {% if adresse.id_adresse == animation.adresse_id %}selected{% endif %}>
+                    {{ adresse.numero_rue }} {{ adresse.nom_rue }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="/animation/show" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+{% endblock %}

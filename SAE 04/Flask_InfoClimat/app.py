@@ -178,8 +178,9 @@ def delete_animateur():
 @app.route('/animation/show')
 def show_animation():
     mycursor = get_db().cursor()
-    sql = '''SELECT animation.id_animation, animation.nom_animation, animation.nb_places_disponibles,
-    animation.date_animation, atelier.nom_atelier, adresse.nom_rue, adresse.numero_rue
+    sql = '''SELECT animation.id_animation, animation.nom_animation,
+    animation.nb_places_disponibles, animation.date_animation, animation.prix_animation,
+    atelier.nom_atelier, adresse.nom_rue, adresse.numero_rue
     FROM animation
     JOIN atelier ON animation.atelier_id = atelier.id_atelier
     JOIN adresse ON animation.adresse_id = adresse.id_adresse
@@ -208,10 +209,12 @@ def valid_add_animation():
     date_animation = request.form.get('date_animation')
     atelier_id = request.form.get('atelier_id')
     adresse_id = request.form.get('adresse_id')
+    prix_animation = request.form.get('prix_animation')
     mycursor = get_db().cursor()
-    tuple_param = (nom_animation, nb_places_disponibles, date_animation, atelier_id, adresse_id)
-    sql = '''INSERT INTO animation(id_animation, nom_animation, nb_places_disponibles, date_animation, atelier_id, adresse_id)
-    VALUES (NULL, %s, %s, %s, %s, %s);'''
+    tuple_param = (nom_animation, nb_places_disponibles, date_animation, atelier_id, adresse_id, prix_animation)
+    sql = '''INSERT INTO animation(id_animation, nom_animation, nb_places_disponibles,
+    date_animation, atelier_id, adresse_id, prix_animation)
+    VALUES (NULL, %s, %s, %s, %s, %s, %s);'''
     mycursor.execute(sql, tuple_param)
     get_db().commit()
     return redirect('/animation/show')
@@ -221,9 +224,9 @@ def valid_add_animation():
 def edit_animation():
     id = request.args.get('id')
     mycursor = get_db().cursor()
-    sql = '''SELECT id_animation, nom_animation, nb_places_disponibles, date_animation, atelier_id, adresse_id
-    FROM animation
-    WHERE id_animation=%s;'''
+    sql = '''SELECT id_animation, nom_animation, nb_places_disponibles,
+    date_animation, atelier_id, adresse_id, prix_animation
+    FROM animation WHERE id_animation=%s;'''
     mycursor.execute(sql, (id,))
     animation = mycursor.fetchone()
     sql = '''SELECT id_atelier, nom_atelier FROM atelier ORDER BY nom_atelier;'''
@@ -243,14 +246,38 @@ def valid_edit_animation():
     date_animation = request.form.get('date_animation')
     atelier_id = request.form.get('atelier_id')
     adresse_id = request.form.get('adresse_id')
+    prix_animation = request.form.get('prix_animation')
     mycursor = get_db().cursor()
-    tuple_param = (nom_animation, nb_places_disponibles, date_animation, atelier_id, adresse_id, id)
+    tuple_param = (nom_animation, nb_places_disponibles, date_animation, atelier_id, adresse_id, prix_animation, id)
     sql = '''UPDATE animation
-    SET nom_animation = %s, nb_places_disponibles = %s, date_animation = %s, atelier_id = %s, adresse_id = %s
+    SET nom_animation = %s, nb_places_disponibles = %s, date_animation = %s,
+    atelier_id = %s, adresse_id = %s, prix_animation = %s
     WHERE id_animation=%s;'''
     mycursor.execute(sql, tuple_param)
     get_db().commit()
     return redirect('/animation/show')
+
+
+@app.route('/animation/etat', methods=['GET'])
+def etat_animation():
+    mycursor = get_db().cursor()
+    sql = '''SELECT COUNT(*) AS nb_animations,
+    SUM(nb_places_disponibles) AS total_places,
+    AVG(prix_animation) AS prix_moyen
+    FROM animation;'''
+    mycursor.execute(sql)
+    stats = mycursor.fetchone()
+    sql = '''SELECT animation.id_animation, animation.nom_animation,
+    animation.nb_places_disponibles, animation.date_animation, animation.prix_animation,
+    atelier.nom_atelier, adresse.numero_rue, adresse.nom_rue
+    FROM animation
+    JOIN atelier ON animation.atelier_id = atelier.id_atelier
+    JOIN adresse ON animation.adresse_id = adresse.id_adresse
+    WHERE animation.nb_places_disponibles > 0
+    ORDER BY animation.date_animation;'''
+    mycursor.execute(sql)
+    disponibles = mycursor.fetchall()
+    return render_template('animation/etat_animation.html', stats=stats, disponibles=disponibles)
 
 
 @app.route('/animation/delete')
@@ -258,11 +285,12 @@ def delete_animation():
     id = request.args.get('id', 0)
     mycursor = get_db().cursor()
     tuple_param = (id,)
-    mycursor.execute("DELETE FROM animer WHERE animation_id=%s;", tuple_param)
-    mycursor.execute("DELETE FROM participer WHERE animation_id=%s;", tuple_param)
-    mycursor.execute("DELETE FROM animation WHERE id_animation=%s;", tuple_param)
+    mycursor.execute('DELETE FROM animer WHERE animation_id=%s;', tuple_param)
+    mycursor.execute('DELETE FROM participer WHERE animation_id=%s;', tuple_param)
+    mycursor.execute('DELETE FROM animation WHERE id_animation=%s;', tuple_param)
     get_db().commit()
     return redirect('/animation/show')
+
 
 
 # ============== PARTICIPANT ==============

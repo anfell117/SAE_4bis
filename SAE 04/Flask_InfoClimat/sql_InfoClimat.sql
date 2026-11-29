@@ -64,10 +64,11 @@ CREATE TABLE animateur(
 CREATE TABLE animation(
                           id_animation INT AUTO_INCREMENT,
                           nom_animation VARCHAR(50),
-                          nb_places_disponibles VARCHAR(50),
+                          nb_places_disponibles INT,
                           date_animation DATE,
                           atelier_id INT NOT NULL,
                           adresse_id INT NOT NULL,
+                          prix_animation DECIMAL(10,2),
                           PRIMARY KEY(id_animation),
                           FOREIGN KEY(atelier_id) REFERENCES atelier(id_atelier),
                           FOREIGN KEY(adresse_id) REFERENCES adresse(id_adresse)
@@ -181,9 +182,9 @@ INSERT INTO animateur VALUES
 
 
 INSERT INTO animation VALUES
-                        (NULL, 'Conférence sur le climat', '30', '2026-12-01', 1, 7),
-                        (NULL, 'Défi zéro carbone', '20', '2026-12-03', 2, 8),
-                        (NULL, 'Atelier fabrication de produits recyclés', '15', '2026-12-05', 3, 9);
+                        (NULL, 'Conférence sur le climat', 30, '2026-12-01', 1, 7,12.5),
+                        (NULL, 'Défi zéro carbone', 20, '2026-12-03', 2, 8,5.3),
+                        (NULL, 'Atelier fabrication de produits recyclés', 15, '2026-12-05', 3, 9,2.4);
 
 
 INSERT INTO participant VALUES
