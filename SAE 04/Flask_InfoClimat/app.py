@@ -104,7 +104,7 @@ def valid_add_animateur():
 def edit_animateur():
     id = request.args.get('id')
     mycursor = get_db().cursor()
-    sql = '''SELECT id_animateur, nom_animateur, prenom_animateur, telephone_animateur, disponibilite, adresse_id
+    sql = '''SELECT id_animateur, nom_animateur, prenom_animateur, telephone_animateur, disponibilite, salaire, adresse_id
     FROM animateur
     WHERE id_animateur=%s;'''
     mycursor.execute(sql, (id,))
@@ -122,11 +122,12 @@ def valid_edit_animateur():
     prenom_animateur = request.form.get('prenom_animateur')
     telephone_animateur = request.form.get('telephone_animateur')
     disponibilite = 1 if request.form.get('disponibilite') else 0
+    salaire = request.form.get('salaire')
     adresse_id = request.form.get('adresse_id')
     mycursor = get_db().cursor()
-    tuple_param = (nom_animateur, prenom_animateur, telephone_animateur, disponibilite, adresse_id, id)
+    tuple_param = (nom_animateur, prenom_animateur, telephone_animateur, disponibilite, salaire, adresse_id, id)
     sql = '''UPDATE animateur
-    SET nom_animateur = %s, prenom_animateur = %s, telephone_animateur = %s, disponibilite = %s, adresse_id = %s
+    SET nom_animateur = %s, prenom_animateur = %s, telephone_animateur = %s, disponibilite = %s, salaire = %s, adresse_id = %s
     WHERE id_animateur=%s;'''
     mycursor.execute(sql, tuple_param)
     get_db().commit()

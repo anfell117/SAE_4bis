@@ -5,27 +5,27 @@
 {% endblock %}
 
 {% block body %}
-<div class="container py-4">
-  <h2 class="mb-4">Formulaire animateurs</h2>
+<div class="container py-5">
+  <h2 class="text-center mb-6">Ajout d'un nouvel animateur</h2>
 
   <form action="/animateur/add" method="post">
 
     <div class="mb-3">
-      <label for="nom_animateur" class="form-label">Nom animateur</label>
+      <label for="nom_animateur" class="form-label">Nom animateur*</label>
       <input type="text" class="form-control"
-             id="nom_animateur" name="nom_animateur" value="" required>
+             id="nom_animateur" name="nom_animateur" placeholder = "ex: Dupond" value="" required>
     </div>
 
     <div class="mb-3">
-      <label for="prenom_animateur" class="form-label">Prénom animateur</label>
+      <label for="prenom_animateur" class="form-label">Prénom animateur*</label>
       <input type="text" class="form-control"
-             id="prenom_animateur" name="prenom_animateur" value="" required>
+             id="prenom_animateur" name="prenom_animateur" placeholder="ex: Jule" value="" required>
     </div>
 
     <div class="mb-3">
-      <label for="telephone_animateur" class="form-label">Téléphone animateur</label>
+      <label for="telephone_animateur" class="form-label">Téléphone animateur*</label>
       <input type="text" class="form-control"
-             id="telephone_animateur" name="telephone_animateur" value="" required>
+             id="telephone_animateur" name="telephone_animateur" placeholder="ex: 061234567" required>
     </div>
 
     <div class="mb-3 form-check">
@@ -35,9 +35,9 @@
     </div>
 
     <div class="mb-3">
-        <input type="number" step="0.01" class="form-control"
-            id="salaire" name="salaire" required>
         <label for="salaire" class="form-label">Salaire</label>
+        <input type="number" step="0.01" class="form-control"
+            id="salaire" name="salaire" placeholder="ex: 1450">
     </div>
 
 
