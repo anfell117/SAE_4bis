@@ -17,6 +17,7 @@ def get_db():
             charset='utf8mb4',
             cursorclass=pymysql.cursors.DictCursor
         )
+
     return g.db
 
 
@@ -58,13 +59,18 @@ def show_index():
 def show_animateur():
     mycursor = get_db().cursor()
     sql = '''SELECT animateur.id_animateur, animateur.nom_animateur, animateur.prenom_animateur,
-    animateur.telephone_animateur, animateur.disponibilite,
+    animateur.telephone_animateur, animateur.disponibilite, animateur.salaire,
     adresse.nom_rue, adresse.numero_rue
     FROM animateur
     JOIN adresse ON animateur.adresse_id = adresse.id_adresse
-    ORDER BY animateur.nom_animateur;'''
+    ORDER BY animateur.id_animateur;'''
     mycursor.execute(sql)
     animateurs = mycursor.fetchall()
+    mycursor.execute('''
+    SELECT animateur.*, adresse.numero_rue, adresse.nom_rue
+    FROM animateur
+    JOIN adresse ON animateur.adresse_id = adresse.id_adresse
+        ''')
     return render_template('animateur/show_animateur.html', animateurs=animateurs)
 
 
@@ -83,29 +89,44 @@ def valid_add_animateur():
     prenom_animateur = request.form.get('prenom_animateur')
     telephone_animateur = request.form.get('telephone_animateur')
     disponibilite = 1 if request.form.get('disponibilite') else 0
+    salaire = request.form.get('salaire')
     adresse_id = request.form.get('adresse_id')
     mycursor = get_db().cursor()
-    tuple_param = (nom_animateur, prenom_animateur, telephone_animateur, disponibilite, adresse_id)
-    sql = '''INSERT INTO animateur(id_animateur, nom_animateur, prenom_animateur, telephone_animateur, disponibilite, adresse_id)
-    VALUES (NULL, %s, %s, %s, %s, %s);'''
+    tuple_param = (nom_animateur, prenom_animateur, telephone_animateur, disponibilite, salaire, adresse_id)
+    sql = '''INSERT INTO animateur(id_animateur, nom_animateur, prenom_animateur, telephone_animateur, disponibilite, salaire, adresse_id)
+    VALUES (NULL, %s, %s, %s, %s, %s, %s);'''
     mycursor.execute(sql, tuple_param)
     get_db().commit()
     return redirect('/animateur/show')
 
 
 @app.route('/animateur/edit', methods=['GET'])
-def edit_animateur():
-    id = request.args.get('id')
+@app.route('/animateur/etat', methods=['GET'])
+def etat_animateur():
     mycursor = get_db().cursor()
-    sql = '''SELECT id_animateur, nom_animateur, prenom_animateur, telephone_animateur, disponibilite, adresse_id
-    FROM animateur
-    WHERE id_animateur=%s;'''
-    mycursor.execute(sql, (id,))
-    animateur = mycursor.fetchone()
-    sql = '''SELECT id_adresse, nom_rue, numero_rue FROM adresse ORDER BY nom_rue;'''
+
+    sql = '''
+    SELECT AVG(salaire) AS moyenne_salaire,
+           SUM(salaire) AS somme_salaire,
+           COUNT(*) AS nb_animateurs
+    FROM animateur;
+    '''
     mycursor.execute(sql)
-    adresses = mycursor.fetchall()
-    return render_template('animateur/edit_animateur.html', animateur=animateur, adresses=adresses)
+    stats = mycursor.fetchone()
+
+    sql = '''
+    SELECT animateur.id_animateur, animateur.nom_animateur, animateur.prenom_animateur,
+           animateur.telephone_animateur, animateur.salaire,
+           adresse.numero_rue, adresse.nom_rue
+    FROM animateur
+    JOIN adresse ON animateur.adresse_id = adresse.id_adresse
+    WHERE animateur.disponibilite = 1
+    ORDER BY animateur.nom_animateur;
+    '''
+    mycursor.execute(sql)
+    disponibles = mycursor.fetchall()
+
+    return render_template('animateur/etat_animateur.html', stats=stats, disponibles=disponibles)
 
 
 @app.route('/animateur/edit', methods=['POST'])
@@ -115,11 +136,12 @@ def valid_edit_animateur():
     prenom_animateur = request.form.get('prenom_animateur')
     telephone_animateur = request.form.get('telephone_animateur')
     disponibilite = 1 if request.form.get('disponibilite') else 0
+    salaire = request.form.get('salaire')
     adresse_id = request.form.get('adresse_id')
     mycursor = get_db().cursor()
-    tuple_param = (nom_animateur, prenom_animateur, telephone_animateur, disponibilite, adresse_id, id)
+    tuple_param = (nom_animateur, prenom_animateur, telephone_animateur, disponibilite, salaire, adresse_id, id)
     sql = '''UPDATE animateur
-    SET nom_animateur = %s, prenom_animateur = %s, telephone_animateur = %s, disponibilite = %s, adresse_id = %s
+    SET nom_animateur = %s, prenom_animateur = %s, telephone_animateur = %s, disponibilite = %s, salaire = %s, adresse_id = %s
     WHERE id_animateur=%s;'''
     mycursor.execute(sql, tuple_param)
     get_db().commit()

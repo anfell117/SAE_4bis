@@ -9,9 +9,14 @@
 
     <h1>Liste des animateurs</h1>
 
-    <a href="/animateur/show" class="btn btn-success mb-3">
-        Animateur
+    <a href="/animateur/add" class="btn btn-success mb-3">
+        Ajouter
     </a>
+
+    <a href="/animateur/etat" class="btn btn-success mb-3">
+        Voir Plus
+    </a>
+
 
     {% if animateurs | length >= 1 %}
     <table class="table table-striped table-bordered">
@@ -22,6 +27,7 @@
                 <th>Prénom</th>
                 <th>Telephone</th>
                 <th>Disponibiliité</th>
+                <th>Salaire</th>
                 <th>adresse</th>
             </tr>
         </thead>
@@ -29,22 +35,16 @@
         <tbody>
             {% for animateur in animateurs %}
             <tr>
-                <td>{{ animateur.id }}</td>
+                <td>{{ animateur.id_animateur }}</td>
                 <td>{{ animateur.nom_animateur }}</td>
                 <td>{{ animateur.prenom_animateur }}</td>
                 <td>{{ animateur.telephone_animateur }}</td>
-                <td>{{ animateur.disponibilite }}</td>
-                <td>{{ animateur.adresse_id }}</td>
+                <td>{{ 'Oui' if animateur.disponibilite else 'Non' }}</td>
+                <td>{{ animateur.salaire }}</td>
+                <td>{{ animateur.numero_rue }} {{ animateur.nom_rue }}</td>
                 <td>
-                    <a href="/animateur/edit?id={{ animateur.id }}"
-                       class="btn btn-success btn-sm">
-                        Éditer
-                    </a>
-
-                    <a href="/animateur/delete?id={{ animateur.id }}"
-                       class="btn btn-danger btn-sm">
-                        Supprimer
-                    </a>
+                    <a href="/animateur/edit?id={{ animateur.id_animateur }}" class="btn btn-warning btn-sm"> Éditer </a>
+                    <a href="/animateur/delete?id={{ animateur.id_animateur }}" class="btn btn-danger btn-sm"> Supprimer </a>
                 </td>
             </tr>
             {% endfor %}

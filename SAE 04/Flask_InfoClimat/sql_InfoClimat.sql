@@ -55,6 +55,7 @@ CREATE TABLE animateur(
                           prenom_animateur VARCHAR(50),
                           telephone_animateur VARCHAR(50),
                           disponibilite BOOLEAN,
+                          salaire INT,
                           adresse_id INT NOT NULL,
                           PRIMARY KEY(id_animateur),
                           FOREIGN KEY(adresse_id) REFERENCES adresse(id_adresse)

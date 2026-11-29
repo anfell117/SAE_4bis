@@ -1,71 +1,60 @@
 {% extends 'layout.html' %}
 
 {% block title %}
-<title>Modifier un arbre</title>
+<title>Modifier un animateur</title>
 {% endblock %}
 
 {% block body %}
 <div class="container mt-4">
 
-    <h1>Modifier un arbre</h1>
+    <h1>Modifier un animateur</h1>
 
-    <form action="/arbre/edit" method="post">
+    <form action="/animateur/edit" method="post">
 
-        <input type="hidden" name="id" value="{{ arbre.id }}">
-
-        <div class="mb-3">
-            <label for="nomArbre" class="form-label">Nom</label>
-            <input type="text" name="nomArbre" id="nomArbre"
-                   class="form-control" value="{{ arbre.nomArbre }}" required>
-        </div>
+        <input type="hidden" name="id" value="{{ animateur.id_animateur }}">
 
         <div class="mb-3">
-            <label for="hauteurMaxi" class="form-label">Hauteur maximale</label>
-            <input type="number" name="hauteurMaxi" id="hauteurMaxi"
-                   class="form-control" value="{{ arbre.hauteurMaxi }}">
-        </div>
+      <label for="nom_animateur" class="form-label">Nom animateur</label>
+      <input type="text" class="form-control"
+             id="nom_animateur" name="nom_animateur" value="{{ animateur.nom_animateur }}" required>
+    </div>
 
-        <div class="mb-3">
-            <label for="datePlantation" class="form-label">Date de plantation</label>
-            <input type="date" name="datePlantation" id="datePlantation"
-                   class="form-control" value="{{ arbre.datePlantation }}">
-        </div>
+    <div class="mb-3">
+      <label for="prenom_animateur" class="form-label">Prénom animateur</label>
+      <input type="text" class="form-control"
+             id="prenom_animateur" name="prenom_animateur" value="{{ animateur.prenom_animateur }}" required>
+    </div>
 
-        <div class="mb-3">
-            <label for="prixM3" class="form-label">Prix au m³</label>
-            <input type="number" name="prixM3" id="prixM3"
-                   class="form-control" value="{{ arbre.prixM3 }}">
-        </div>
+    <div class="mb-3">
+      <label for="telephone_animateur" class="form-label">Téléphone animateur</label>
+      <input type="text" class="form-control"
+             id="telephone_animateur" name="telephone_animateur" value="{{ animateur.telephone_animateur }}" required>
+    </div>
 
-        <div class="mb-3">
-            <label for="surfacePlantation" class="form-label">Surface de plantation</label>
-            <input type="number" name="surfacePlantation" id="surfacePlantation"
-                   class="form-control" value="{{ arbre.surfacePlantation }}">
-        </div>
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input"
+             id="disponibilite" name="disponibilite" value="1">
+      <label for="disponibilite" class="form-check-label">Disponible</label>
+    </div>
 
-        <div class="mb-3">
-            <label for="localisation" class="form-label">Localisation</label>
-            <input type="text" name="localisation" id="localisation"
-                   class="form-control" value="{{ arbre.localisation }}">
-        </div>
+    <div class="mb-3">
+      <label for="salaire" class="form-label">Salaire animateur</label>
+      <input type="int" class="form-control"
+             id="salaire" name="salaire" value="{{ animateur.salaire }}" required>
+    </div>
 
-        <div class="mb-3">
-            <label for="typeArbre_id" class="form-label">Type d'arbre</label>
-            <select name="typeArbre_id" id="typeArbre_id" class="form-select champ-cle-etrangere" required>
-                {% for typeArbre in typesArbre %}
-                <option value="{{ typeArbre.id }}"
-                    {% if typeArbre.id == arbre.typeArbre_id %}selected{% endif %}>
-                    {{ typeArbre.designation }}
-                </option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label for="image" class="form-label">Image</label>
-            <input type="text" name="image" id="image"
-                   class="form-control" value="{{ arbre.image }}">
-        </div>
+    <div class="mb-3">
+      <label for="adresse_id" class="form-label">Adresse d'animateur</label>
+      <select class="form-select champ-cle-etrangere" name="adresse_id"
+        id="adresse_id" required>
+        <option value="">Sélectionner une adresse</option>
+        {% for adresse in adresses %}
+            <option value="{{ adresse.id_adresse }}" {% if adresse.id_adresse == animateur.adresse_id %}selected{% endif %}>
+            {{ adresse.numero_rue }} {{ adresse.nom_rue }}
+            </option>
+        {% endfor %}
+      </select>
+    </div>
 
         <button type="submit" class="btn btn-primary">Enregistrer</button>
 
