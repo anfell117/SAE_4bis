@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+ 
+{% block title %}
+    <title>État : animations par participant</title>
+{% endblock %}
+ 
+{% block body %}
+    <div class="container">
+        <h1>État : nombre d'animations par participant</h1>
+ 
+        <table class="table table-hover table-bordered">
+            <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Nombre d'animations suivies</th>
+                <th>Fiche</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for participant in participants %}
+                <tr>
+                    <td>{{ participant.nom_participant }}</td>
+                    <td>{{ participant.prenom_participant }}</td>
+                    <td>{{ participant.nb_animations }}</td>
+                    <td><a href="/participant/etat?id={{ participant.id_participant }}">Voir la fiche</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
+ 

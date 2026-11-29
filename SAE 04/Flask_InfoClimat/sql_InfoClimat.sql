@@ -145,9 +145,15 @@ INSERT INTO atelier VALUES
                         (NULL, 'Protéger la biodiversité', 'Environnement');
 
 INSERT INTO adresse VALUES
-                                              (NULL, 'Rue de la République', 12),
-                                              (NULL, 'Rue des Écoles', 25),
-                                              (NULL, 'Avenue de la Gare', 8);
+                        (NULL, 'Rue de la République', 12),
+                        (NULL, 'Rue des Écoles', 25),
+                        (NULL, 'Avenue de la Gare', 8),
+                        (NULL, 'Rue du Général de Gaulle', 3),
+                        (NULL, 'Rue des Vosges', 17),
+                        (NULL, 'Rue Pasteur', 41),
+                        (NULL, 'Place de la Mairie', 1),
+                        (NULL, 'Rue du Commerce', 14),
+                        (NULL, 'Rue de l''Hôtel de Ville', 6);
 
 INSERT INTO formateur VALUES
                           (NULL,'KOKIC', 'Daris'),
@@ -160,27 +166,31 @@ INSERT INTO profession VALUES
                            (NULL, 'Medecin');
 
 INSERT INTO ville VALUES
-                                               (NULL, 'Besançon', '25000'),
-                                               (NULL, 'Dijon', '21000'),
-                                               (NULL, 'Dole', '39100');
+                        (NULL, 'Besançon', '25000'),
+                        (NULL, 'Dijon', '21000'),
+                        (NULL, 'Dole', '39100'),
+                        (NULL, 'Mulhouse', '68200'),
+                        (NULL, 'Belfort', '90000'),
+                        (NULL, 'Montbéliard', '25200'),
+                        (NULL, 'Vesoul', '70000');
 
 INSERT INTO animateur VALUES
-    (NULL, 'Cailloux', 'Lana', '0612345678', TRUE, 1400, 1),
-    (NULL, 'Mangeur', 'Tom', '0623456789', TRUE, 3800,2),
-    (NULL, 'LaChaise', 'Noa', '0634567890', FALSE, 2300,3);
+                        (NULL, 'Cailloux', 'Lana', '0612345678', TRUE, 1),
+                        (NULL, 'Mangeur', 'Tom', '0623456789', TRUE, 2),
+                        (NULL, 'LaChaise', 'Noa', '0634567890', FALSE, 3);
 
 
 INSERT INTO animation VALUES
-                          (NULL, 'Conférence sur le climat', '30', '2026-12-01', 1, 1),
-                          (NULL, 'Défi zéro carbone', '20', '2026-12-03', 2, 2),
-                          (NULL, 'Atelier fabrication de produits recyclés', '15', '2026-12-05', 3, 3);
-
+                        (NULL, 'Conférence sur le climat', '30', '2026-12-01', 1, 7),
+                        (NULL, 'Défi zéro carbone', '20', '2026-12-03', 2, 8),
+                        (NULL, 'Atelier fabrication de produits recyclés', '15', '2026-12-05', 3, 9);
 
 
 INSERT INTO participant VALUES
-    (NULL, 'Quentin', 'LaSalle', 18, 'alice.robert@example.com', '0611111111', TRUE, 1),
-    (NULL, 'Néperian', 'Logarithme', 45, 'lucas.petit@example.com', '0622222222', TRUE, 2),
-    (NULL, 'Pi', 'Racine', 20, 'emma.laurent@example.com', '0633333333', TRUE, 3);
+    (NULL, 'Quentin', 'LaSalle', 18, 'alice.robert@example.com', '0611111111', TRUE, 4),
+    (NULL, 'Néperian', 'Logarithme', 45, 'lucas.petit@example.com', '0622222222', TRUE, 5),
+    (NULL, 'Pi', 'Racine', 20, 'emma.laurent@example.com', '0633333333', TRUE, 6);
+
 
 INSERT INTO animer VALUES
                        (1, 1),
@@ -188,9 +198,9 @@ INSERT INTO animer VALUES
                        (3, 3);
 
 INSERT INTO participer VALUES
-    (1, 1, 'Professionnel, très bien!', 1, 'Très intéressant'),
-    (1, 2, 'Explique bien.', 1, 'Très instructif'),
-    (1, 3, 'Pas très investi.', 1, 'Moyen');
+                        (1, 1, 'Professionnel, très bien!', 1, 'Très intéressant'),
+                        (1, 2, 'Explique bien.', 1, 'Très instructif'),
+                        (1, 3, 'Pas très investi.', 1, 'Moyen');
 
 INSERT INTO s_occuper VALUES
                           (1, 1),
@@ -208,9 +218,15 @@ INSERT INTO travailler VALUES
                            (3, 3);
 
 INSERT INTO se_situer VALUES
-                          (1, 1),
-                          (2, 1),
-                          (3, 1);
+                        (1, 1),  -- Besançon
+                        (2, 2),  -- Dijon
+                        (3, 3),  -- Dole
+                        (4, 4),  -- Mulhouse
+                        (5, 5),  -- Belfort
+                        (6, 6),  -- Montbéliard
+                        (7, 1),  -- Besançon
+                        (8, 2),  -- Dijon
+                        (9, 7);  -- Vesoul
 
 
 -- Requêtes
@@ -247,3 +263,16 @@ JOIN adresse ON participant.adresse_id = adresse.id_adresse;
 
 SELECT *
 FROM adresse;
+
+SELECT *
+FROM ville;
+
+SELECT *
+FROM se_situer;
+
+SELECT ville.id_ville
+FROM ville
+JOIN se_situer on ville.id_ville = se_situer.ville_id
+JOIN adresse on se_situer.adresse_id = adresse.id_adresse
+JOIN participant on adresse.id_adresse = participant.adresse_id
+WHERE participant.adresse_id = se_situer.adresse_id;

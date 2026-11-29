@@ -127,6 +127,35 @@ section {
     padding-top: 0;
 }
 
+.menu-deroulant {
+    position: relative;
+}
+
+.sous-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    flex-direction: column;
+    gap: 0;
+    min-width: 280px;
+    padding: 0.5rem 0;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.menu-deroulant:hover .sous-menu,
+.menu-deroulant:focus-within .sous-menu {
+    display: flex;
+}
+
+.sous-menu a {
+    display: block;
+    padding: 0.5rem 1rem;
+    font-size: 16px;
+}
+
 
 /* --------------- Différentes Animations --------------- */
 
